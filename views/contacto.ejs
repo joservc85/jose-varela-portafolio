@@ -1,0 +1,143 @@
+<%- include('partials/header') %>
+
+    <main class="py-20 px-4 max-w-7xl mx-auto">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+                Hablemos de tu Proyecto
+            </h1>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+                Desarrollo de nuevas **aplicaciones web (Java/Node.js)**, **optimización de PostgreSQL** o
+                **configuración de infraestructura DevOps/Servidores**.
+            </p>
+        </header>
+
+        <% if (success) { %>
+            <div class="bg-teal-900/50 border border-teal-500 text-teal-300 px-4 py-3 rounded-lg relative mb-8"
+                role="alert">
+                <span class="block sm:inline">
+                    <%= success %>
+                </span>
+            </div>
+            <% } %>
+
+                <% if (error) { %>
+                    <div class="bg-red-900/50 border border-red-500 text-red-300 px-4 py-3 rounded-lg relative mb-8"
+                        role="alert">
+                        <span class="block sm:inline">
+                            <%= error %>
+                        </span>
+                    </div>
+                    <% } %>
+
+                        <div class="flex flex-col lg:flex-row gap-12">
+
+                            <div class="lg:w-1/2">
+                                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-600/50 pb-2">
+                                    Envíame un Mensaje Directo
+                                </h2>
+                                <form action="/contacto" method="POST" class="space-y-6">
+
+                                    <div>
+                                        <label for="nombre"
+                                            class="block text-sm font-medium text-slate-300 mb-1">Nombre</label>
+                                        <input type="text" id="nombre" name="nombre" required
+                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
+                                            placeholder="Tu nombre completo">
+                                    </div>
+
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-slate-300 mb-1">Correo
+                                            Electrónico</label>
+                                        <input type="email" id="email" name="email" required
+                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
+                                            placeholder="ejemplo@dominio.com">
+                                    </div>
+
+                                    <div>
+                                        <label for="asunto"
+                                            class="block text-sm font-medium text-slate-300 mb-1">Asunto</label>
+                                        <input type="text" id="asunto" name="asunto" required
+                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
+                                            placeholder="Optimización de Base de Datos, Desarrollo Web, etc.">
+                                    </div>
+
+                                    <div>
+                                        <label for="mensaje"
+                                            class="block text-sm font-medium text-slate-300 mb-1">Mensaje</label>
+                                        <textarea id="mensaje" name="mensaje" rows="5" required
+                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
+                                            placeholder="Descríbeme qué necesitas"></textarea>
+                                    </div>
+
+                                    <button type="submit"
+                                        class="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 text-white font-bold rounded-lg transition duration-300 shadow-xl shadow-blue-900/50">
+                                        Enviar Mensaje
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="lg:w-1/2">
+                                <h2 class="text-2xl font-bold text-white mb-6 border-b border-teal-600/50 pb-2">
+                                    Conéctate Conmigo
+                                </h2>
+
+                                <div class="space-y-6">
+
+                                    <a href="mailto:jrvc85@gmail.com"
+                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-teal-400 rounded-xl transition duration-300 shadow-lg group">
+                                        <div
+                                            class="flex-shrink-0 mr-4 text-3xl text-teal-400 group-hover:text-teal-300">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-400">Correo Directo</p>
+                                            <p class="text-lg font-bold text-white">jrvc85@gmail.com</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="https:www.linkedin.com/in/josé-ramón-varela-contreras" target="_blank"
+                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-blue-400 rounded-xl transition duration-300 shadow-lg group">
+                                        <div
+                                            class="flex-shrink-0 mr-4 text-3xl text-blue-400 group-hover:text-blue-300">
+                                            <i class="fab fa-linkedin"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-400">LinkedIn</p>
+                                            <p class="text-lg font-bold text-white">Perfil Profesional</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="https://github.com/joservc85/" target="_blank"
+                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-purple-400 rounded-xl transition duration-300 shadow-lg group">
+                                        <div
+                                            class="flex-shrink-0 mr-4 text-3xl text-purple-400 group-hover:text-purple-300">
+                                            <i class="fab fa-github"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-400">GitHub / Proyectos</p>
+                                            <p class="text-lg font-bold text-white">Código Fuente & Labs</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="https://gitlab.com/jrvc85" target="_blank"
+                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-orange-400 rounded-xl transition duration-300 shadow-lg group">
+                                        <div
+                                            class="flex-shrink-0 mr-4 text-3xl text-orange-400 group-hover:text-orange-300">
+                                            <i class="fab fa-gitlab"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-400">GitLab</p>
+                                            <p class="text-lg font-bold text-white">Repositorios Privados</p>
+                                        </div>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+    </main>
+
+    <%- include('partials/footer') %>
