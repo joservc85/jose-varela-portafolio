@@ -12,6 +12,30 @@ const port = process.env.PORT || 3000;
 
 const proyectosDestacados = [
     {
+        nombre: 'CRM React + REST API',
+        categoria: 'Sistema CRM Full Stack',
+        descripcion: 'Sistema CRM desarrollado con React en el frontend y una API REST construida con Node.js, Express y MongoDB Atlas. Incluye autenticación de usuarios con JWT, gestión de clientes, productos y pedidos, consumo de API mediante Axios y despliegue completo en Render.',
+        tecnologias: [
+            'React',
+            'Axios',
+            'React Router',
+            'Node.js',
+            'Express',
+            'MongoDB Atlas',
+            'Mongoose',
+            'JWT',
+            'Render'
+        ],
+        demo: 'https://crm-frontend-alls.onrender.com',
+        github: 'https://github.com/joservc85/crm-frontend',
+        backend: 'https://crm-deployment-g4t7.onrender.com',
+        credenciales: {
+            usuario: 'correo@correo.com',
+            password: '123123',
+            nota: 'Acceso de prueba con usuario demo.'
+        }
+    },
+    {
         nombre: 'Damaris Spa',
         categoria: 'Sistema Administrativo',
         descripcion: 'Sistema administrativo para la gestión interna de un spa. Incluye autenticación, roles de usuario, dashboard, clientes, proveedores, inventario, gastos, facturación, caja, reportes y auditoría.',
