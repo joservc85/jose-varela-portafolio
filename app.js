@@ -12,6 +12,28 @@ const port = process.env.PORT || 3000;
 
 const proyectosDestacados = [
     {
+        nombre: 'Meeti Node.js',
+        categoria: 'Aplicación Web Full Stack',
+        descripcion: 'Aplicación web de grupos y eventos desarrollada con Node.js, Express, EJS, PostgreSQL, Sequelize y PostGIS. Permite crear grupos, publicar eventos, gestionar asistentes, comentarios, imágenes y ubicación geográfica mediante mapas.',
+        tecnologias: [
+            'Node.js',
+            'Express',
+            'EJS',
+            'PostgreSQL',
+            'Sequelize',
+            'PostGIS',
+            'Webpack',
+            'Render'
+        ],
+        demo: 'https://meeti-node.onrender.com',
+        repositorio: 'https://github.com/joservc85/meeti-node',
+        credenciales: {
+            usuario: 'demo@meeti.com',
+            password: 'Demo2026*'
+        },
+        destacado: true
+    },
+    {
         nombre: 'CRM React + REST API',
         categoria: 'Sistema CRM Full Stack',
         descripcion: 'Sistema CRM desarrollado con React en el frontend y una API REST construida con Node.js, Express y MongoDB Atlas. Incluye autenticación de usuarios con JWT, gestión de clientes, productos y pedidos, consumo de API mediante Axios y despliegue completo en Render.',
