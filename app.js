@@ -12,6 +12,24 @@ const port = process.env.PORT || 3000;
 
 const proyectosDestacados = [
     {
+        nombre: 'Infraestructura DevSecOps Empresarial',
+        categoria: 'DevSecOps / Infraestructura',
+        descripcion: 'Implementación y administración de infraestructura Linux para sistemas empresariales, incluyendo despliegues controlados, servidores de aplicación, bases de datos PostgreSQL, Nginx, Tomcat, SSL/HTTPS, VPN, hardening y monitoreo operativo.',
+        tecnologias: [
+            'Ubuntu Server',
+            'Nginx',
+            'Tomcat',
+            'PostgreSQL',
+            'Docker',
+            'VPN',
+            'SSL/HTTPS',
+            'Bash'
+        ],
+        demo: null,
+        github: null,
+        confidencial: true
+    },
+    {
         nombre: 'Meeti Node.js',
         categoria: 'Aplicación Web Full Stack',
         descripcion: 'Aplicación web de grupos y eventos desarrollada con Node.js, Express, EJS, PostgreSQL, Sequelize y PostGIS. Permite crear grupos, publicar eventos, gestionar asistentes, comentarios, imágenes y ubicación geográfica mediante mapas.',
