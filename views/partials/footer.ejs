@@ -1,14 +1,16 @@
-</main>
-
-    <footer class="bg-dark-bg border-t border-dark-border py-12 mt-20">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="font-mono text-slate-500 text-sm">
-                Hecho con <span class="text-white">Node.js</span> & <span class="text-white">Tailwind</span>
-            </p>
-            <p class="text-slate-600 text-xs mt-2">
-                © 2025 José Ramón Varela Contreras. Todos los derechos reservados.
-            </p>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand footer-brand" href="/?lang=<%= lang %>"><span class="brand-mark">JV</span><span>JOSE VARELA<span class="brand-dot">.</span></span></a>
+            <p><%= lang === 'en' ? 'Software, infrastructure and reliable platforms.' : 'Software, infraestructura y plataformas confiables.' %></p>
+            <div class="footer-links">
+                <a href="<%= linkedinUrl %>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="<%= githubUrl %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:jrvc85@gmail.com">Email</a>
+            </div>
+            <small>&copy; <%= new Date().getFullYear() %> Jose Ramon Varela Contreras. <%= lang === 'en' ? 'All rights reserved.' : 'Todos los derechos reservados.' %></small>
         </div>
     </footer>
+    <script src="/js/site.js" defer></script>
 </body>
 </html>
