@@ -6,6 +6,7 @@ require('dotenv').config();
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
+const isQA = process.env.APP_ENV === 'qa';
 const contactAttempts = new Map();
 const CONTACT_WINDOW_MS = 15 * 60 * 1000;
 const CONTACT_MAX_ATTEMPTS = 5;
@@ -16,6 +17,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use((req, res, next) => {
+    if (isQA) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -37,6 +39,16 @@ app.use((req, res, next) => {
 
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 app.use(express.json({ limit: '10kb' }));
+if (isQA) {
+    app.get('/robots.txt', (req, res) => {
+        res.type('text/plain').send('User-agent: *\nAllow: /\n');
+    });
+
+    app.get('/sitemap.xml', (req, res) => {
+        res.status(404).type('text/plain').send('Not found');
+    });
+}
+
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProduction ? '1d' : 0 }));
 
 app.use((req, res, next) => {
