@@ -72,6 +72,32 @@ for (const environment of ['qa', 'production']) {
             await response.arrayBuffer();
         }
 
+        const legacyCV = await fetch(
+            base + '/docs/CV_Jose_Ramon_Varela_DevSecOps_FullStack.pdf',
+            { redirect: 'manual' }
+        );
+
+        assert.equal(legacyCV.status, 301);
+        assert.equal(
+            legacyCV.headers.get('location'),
+            '/docs/CV_Jose_Ramon_Varela_DevSecOps_Infrastructure_2026.pdf'
+        );
+        assert.equal(
+            legacyCV.headers.get('x-robots-tag'),
+            expected
+        );
+        await legacyCV.text();
+
+        const currentCV = await fetch(
+            base + '/docs/CV_Jose_Ramon_Varela_DevSecOps_FullStack.pdf'
+        );
+        assert.equal(currentCV.status, 200);
+        assert.match(
+            currentCV.headers.get('content-type'),
+            /application\/pdf/
+        );
+        await currentCV.arrayBuffer();
+
         const robots = await fetch(base + '/robots.txt');
         assert.equal(robots.status, 200);
         const robotsBody = await robots.text();

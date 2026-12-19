@@ -49,6 +49,10 @@ if (isQA) {
     });
 }
 
+app.get('/docs/CV_Jose_Ramon_Varela_DevSecOps_FullStack.pdf', (req, res) => {
+    res.redirect(301, '/docs/CV_Jose_Ramon_Varela_DevSecOps_Infrastructure_2026.pdf');
+});
+
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProduction ? '1d' : 0 }));
 
 app.use((req, res, next) => {
