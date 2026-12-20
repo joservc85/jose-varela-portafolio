@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jose-varela-portafolio.onrender.com/sitemap.xml

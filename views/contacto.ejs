@@ -1,143 +1,220 @@
+
 <%- include('partials/header') %>
 
-    <main class="py-20 px-4 max-w-7xl mx-auto">
+<section class="contact-v3-hero section-wrap" data-reveal>
+    <p class="eyebrow">
+        <%= lang === 'en' ? 'PROFESSIONAL CONNECTION' : 'CONTACTO PROFESIONAL' %>
+    </p>
 
-        <header class="text-center mb-16">
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-                Hablemos de tu Proyecto
-            </h1>
-            <p class="text-xl text-slate-400 max-w-3xl mx-auto">
-                Desarrollo de nuevas **aplicaciones web (Java/Node.js)**, **optimización de PostgreSQL** o
-                **configuración de infraestructura DevOps/Servidores**.
-            </p>
-        </header>
+    <h1>
+        <%= lang === 'en'
+            ? 'Let’s build something reliable together.'
+            : 'Construyamos algo confiable juntos.' %>
+    </h1>
+
+    <p>
+        <%= lang === 'en'
+            ? 'Open to engineering opportunities, professional collaboration and conversations about software, infrastructure and DevSecOps.'
+            : 'Abierto a oportunidades de ingeniería, colaboraciones profesionales y conversaciones sobre software, infraestructura y DevSecOps.' %>
+    </p>
+</section>
+
+<section class="contact-v3-layout section-wrap">
+
+    <div class="contact-v3-form-panel" data-reveal>
+
+        <div class="contact-v3-panel-heading">
+            <div>
+                <span class="contact-v3-index">01 / MESSAGE</span>
+                <h2><%= lang === 'en' ? 'Send me a message' : 'Envíame un mensaje' %></h2>
+                <p>
+                    <%= lang === 'en'
+                        ? 'Tell me about your opportunity or project.'
+                        : 'Cuéntame sobre tu oportunidad o proyecto.' %>
+                </p>
+            </div>
+
+            <div class="contact-v3-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5h16v14H4z"/>
+                    <path d="m4 7 8 6 8-6"/>
+                </svg>
+            </div>
+        </div>
 
         <% if (success) { %>
-            <div class="bg-teal-900/50 border border-teal-500 text-teal-300 px-4 py-3 rounded-lg relative mb-8"
-                role="alert">
-                <span class="block sm:inline">
-                    <%= success %>
-                </span>
+            <p class="form-message success" role="status"><%= success %></p>
+        <% } %>
+
+        <% if (error) { %>
+            <p class="form-message error" role="alert"><%= error %></p>
+        <% } %>
+
+        <form action="/contacto?lang=<%= lang %>"
+              method="POST"
+              class="contact-v3-form">
+
+            <div class="contact-v3-fields">
+
+                <div class="form-field">
+                    <label for="nombre">
+                        <%= lang === 'en' ? 'Full name' : 'Nombre completo' %>
+                    </label>
+                    <input id="nombre"
+                           name="nombre"
+                           type="text"
+                           maxlength="100"
+                           autocomplete="name"
+                           required
+                           placeholder="<%= lang === 'en' ? 'Your name' : 'Tu nombre' %>">
+                </div>
+
+                <div class="form-field">
+                    <label for="email">
+                        <%= lang === 'en' ? 'Email address' : 'Correo electrónico' %>
+                    </label>
+                    <input id="email"
+                           name="email"
+                           type="email"
+                           maxlength="254"
+                           autocomplete="email"
+                           required
+                           placeholder="name@company.com">
+                </div>
+
             </div>
-            <% } %>
 
-                <% if (error) { %>
-                    <div class="bg-red-900/50 border border-red-500 text-red-300 px-4 py-3 rounded-lg relative mb-8"
-                        role="alert">
-                        <span class="block sm:inline">
-                            <%= error %>
-                        </span>
-                    </div>
-                    <% } %>
+            <div class="form-field">
+                <label for="asunto">
+                    <%= lang === 'en' ? 'Subject' : 'Asunto' %>
+                </label>
+                <input id="asunto"
+                       name="asunto"
+                       type="text"
+                       maxlength="150"
+                       required
+                       placeholder="<%= lang === 'en' ? 'Professional opportunity' : 'Oportunidad profesional' %>">
+            </div>
 
-                        <div class="flex flex-col lg:flex-row gap-12">
+            <div class="form-field">
+                <label for="mensaje">
+                    <%= lang === 'en' ? 'Your message' : 'Tu mensaje' %>
+                </label>
+                <textarea id="mensaje"
+                          name="mensaje"
+                          rows="6"
+                          maxlength="5000"
+                          required
+                          placeholder="<%= lang === 'en' ? 'Tell me about your project or opportunity...' : 'Cuéntame sobre tu proyecto u oportunidad...' %>"></textarea>
+            </div>
 
-                            <div class="lg:w-1/2">
-                                <h2 class="text-2xl font-bold text-white mb-6 border-b border-blue-600/50 pb-2">
-                                    Envíame un Mensaje Directo
-                                </h2>
-                                <form action="/contacto" method="POST" class="space-y-6">
+            <div class="honeypot" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website"
+                       name="website"
+                       type="text"
+                       tabindex="-1"
+                       autocomplete="off">
+            </div>
 
-                                    <div>
-                                        <label for="nombre"
-                                            class="block text-sm font-medium text-slate-300 mb-1">Nombre</label>
-                                        <input type="text" id="nombre" name="nombre" required
-                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
-                                            placeholder="Tu nombre completo">
-                                    </div>
+            <button class="button button-primary contact-v3-submit" type="submit">
+                <%= lang === 'en' ? 'Send message' : 'Enviar mensaje' %>
+                <span aria-hidden="true">↗</span>
+            </button>
 
-                                    <div>
-                                        <label for="email" class="block text-sm font-medium text-slate-300 mb-1">Correo
-                                            Electrónico</label>
-                                        <input type="email" id="email" name="email" required
-                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
-                                            placeholder="ejemplo@dominio.com">
-                                    </div>
+            <p class="contact-v3-privacy">
+                <%= lang === 'en'
+                    ? 'Your message will be handled through my professional contact channel.'
+                    : 'Tu mensaje será gestionado a través de mi canal de contacto profesional.' %>
+            </p>
 
-                                    <div>
-                                        <label for="asunto"
-                                            class="block text-sm font-medium text-slate-300 mb-1">Asunto</label>
-                                        <input type="text" id="asunto" name="asunto" required
-                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
-                                            placeholder="Optimización de Base de Datos, Desarrollo Web, etc.">
-                                    </div>
+        </form>
+    </div>
 
-                                    <div>
-                                        <label for="mensaje"
-                                            class="block text-sm font-medium text-slate-300 mb-1">Mensaje</label>
-                                        <textarea id="mensaje" name="mensaje" rows="5" required
-                                            class="w-full px-4 py-3 bg-slate-800 text-white border border-slate-700 rounded-lg focus:border-blue-500 focus:ring-blue-500 transition duration-150"
-                                            placeholder="Descríbeme qué necesitas"></textarea>
-                                    </div>
+    <aside class="contact-v3-aside" data-reveal>
 
-                                    <button type="submit"
-                                        class="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-500 hover:to-teal-500 text-white font-bold rounded-lg transition duration-300 shadow-xl shadow-blue-900/50">
-                                        Enviar Mensaje
-                                    </button>
-                                </form>
-                            </div>
+        <div class="contact-v3-network">
+            <p class="eyebrow">
+                <%= lang === 'en' ? 'PROFESSIONAL NETWORK' : 'RED PROFESIONAL' %>
+            </p>
 
-                            <div class="lg:w-1/2">
-                                <h2 class="text-2xl font-bold text-white mb-6 border-b border-teal-600/50 pb-2">
-                                    Conéctate Conmigo
-                                </h2>
+            <h2>
+                <%= lang === 'en' ? 'Let’s connect.' : 'Conectemos.' %>
+            </h2>
 
-                                <div class="space-y-6">
+            <p>
+                <%= lang === 'en'
+                    ? 'You can also reach me through these professional channels.'
+                    : 'También puedes encontrarme a través de estos canales profesionales.' %>
+            </p>
+        </div>
 
-                                    <a href="mailto:jrvc85@gmail.com"
-                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-teal-400 rounded-xl transition duration-300 shadow-lg group">
-                                        <div
-                                            class="flex-shrink-0 mr-4 text-3xl text-teal-400 group-hover:text-teal-300">
-                                            <i class="fas fa-envelope"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-semibold text-slate-400">Correo Directo</p>
-                                            <p class="text-lg font-bold text-white">jrvc85@gmail.com</p>
-                                        </div>
-                                    </a>
+        <a class="contact-v3-link" href="mailto:jrvc85@gmail.com">
+            <span class="contact-v3-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="m3 7 9 7 9-7"/>
+                </svg>
+            </span>
+            <span class="contact-v3-link-copy">
+                <small>EMAIL</small>
+                <strong>jrvc85@gmail.com</strong>
+            </span>
+            <span class="contact-v3-arrow" aria-hidden="true">↗</span>
+        </a>
 
-                                    <a href="https:www.linkedin.com/in/josé-ramón-varela-contreras" target="_blank"
-                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-blue-400 rounded-xl transition duration-300 shadow-lg group">
-                                        <div
-                                            class="flex-shrink-0 mr-4 text-3xl text-blue-400 group-hover:text-blue-300">
-                                            <i class="fab fa-linkedin"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-semibold text-slate-400">LinkedIn</p>
-                                            <p class="text-lg font-bold text-white">Perfil Profesional</p>
-                                        </div>
-                                    </a>
+        <a class="contact-v3-link"
+           href="<%= linkedinUrl %>"
+           target="_blank"
+           rel="noopener noreferrer">
 
-                                    <a href="https://github.com/joservc85/" target="_blank"
-                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-purple-400 rounded-xl transition duration-300 shadow-lg group">
-                                        <div
-                                            class="flex-shrink-0 mr-4 text-3xl text-purple-400 group-hover:text-purple-300">
-                                            <i class="fab fa-github"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-semibold text-slate-400">GitHub / Proyectos</p>
-                                            <p class="text-lg font-bold text-white">Código Fuente & Labs</p>
-                                        </div>
-                                    </a>
+            <span class="contact-v3-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 9v10M5 5v.01M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/>
+                </svg>
+            </span>
 
-                                    <a href="https://gitlab.com/jrvc85" target="_blank"
-                                        class="flex items-center p-6 bg-slate-800 border border-slate-700 hover:border-orange-400 rounded-xl transition duration-300 shadow-lg group">
-                                        <div
-                                            class="flex-shrink-0 mr-4 text-3xl text-orange-400 group-hover:text-orange-300">
-                                            <i class="fab fa-gitlab"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-sm font-semibold text-slate-400">GitLab</p>
-                                            <p class="text-lg font-bold text-white">Repositorios Privados</p>
-                                        </div>
-                                    </a>
+            <span class="contact-v3-link-copy">
+                <small>LINKEDIN</small>
+                <strong><%= lang === 'en' ? 'Professional profile' : 'Perfil profesional' %></strong>
+            </span>
 
-                                </div>
+            <span class="contact-v3-arrow" aria-hidden="true">↗</span>
+        </a>
 
-                            </div>
+        <a class="contact-v3-link"
+           href="<%= githubUrl %>"
+           target="_blank"
+           rel="noopener noreferrer">
 
-                        </div>
+            <span class="contact-v3-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+            </span>
 
-    </main>
+            <span class="contact-v3-link-copy">
+                <small>GITHUB</small>
+                <strong><%= lang === 'en' ? 'Repositories and projects' : 'Repositorios y proyectos' %></strong>
+            </span>
 
-    <%- include('partials/footer') %>
+            <span class="contact-v3-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="contact-v3-availability">
+            <span class="status-dot"></span>
+            <div>
+                <strong>
+                    <%= lang === 'en' ? 'Open to opportunities' : 'Disponible para oportunidades' %>
+                </strong>
+                <p>
+                    <%= lang === 'en' ? 'Remote · LATAM · International teams' : 'Remoto · LATAM · Equipos internacionales' %>
+                </p>
+            </div>
+        </div>
+
+    </aside>
+
+</section>
+
+<%- include('partials/footer') %>

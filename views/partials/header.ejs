@@ -1,44 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= lang %>">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jose Varela | Full Stack & DevOps</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2b">
+    <meta name="description" content="<%= metaDescription || '' %>">
+    <meta name="author" content="Jose Ramon Varela Contreras">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= metaDescription || '' %>">
+    <meta property="og:url" content="https://jose-varela-portafolio.onrender.com<%= currentPath %>?lang=<%= lang %>">
+    <meta property="og:image" content="https://jose-varela-portafolio.onrender.com/img/jose-varela.png">
+    <meta property="og:image:alt" content="<%= lang === 'en'
+        ? 'Professional portrait of Jose Ramon Varela Contreras, DevSecOps and Infrastructure Engineer'
+        : 'Retrato profesional de José Ramón Varela Contreras, ingeniero DevSecOps e infraestructura' %>">
+
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1254">
+    <meta property="og:image:height" content="1254">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= title %>">
+    <meta name="twitter:description" content="<%= metaDescription || '' %>">
+
+    <meta name="twitter:image" content="https://jose-varela-portafolio.onrender.com/img/jose-varela.png">
+
+    <meta name="twitter:image:alt" content="<%= lang === 'en'
+        ? 'Professional portrait of Jose Ramon Varela Contreras'
+        : 'Retrato profesional de José Ramón Varela Contreras' %>">
+    <meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'es_VE' %>">
+    <link rel="canonical" href="https://jose-varela-portafolio.onrender.com<%= currentPath %>?lang=<%= lang %>">
+    <link rel="alternate" hreflang="es" href="https://jose-varela-portafolio.onrender.com<%= currentPath %>?lang=es">
+    <link rel="alternate" hreflang="en" href="https://jose-varela-portafolio.onrender.com<%= currentPath %>?lang=en">
+    <link rel="alternate" hreflang="x-default"
+        href="https://jose-varela-portafolio.onrender.com<%= currentPath %>?lang=es">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <title>
+        <%= title %>
+    </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/portfolio.css">
 </head>
-<body class="bg-dark-bg text-slate-300 font-sans flex flex-col min-h-screen antialiased selection:bg-white selection:text-black">
 
-    <nav class="fixed w-full z-50 top-0 bg-dark-bg/80 backdrop-blur-md border-b border-dark-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                
-                <div class="flex-shrink-0">
-                    <a href="/" class="text-xl font-bold text-white font-mono tracking-tighter">
-                        JoseVarela
-                    </a>
-                </div>
-
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="/" class="text-slate-400 hover:text-white text-sm font-medium transition duration-300">Inicio</a>
-                        <a href="/habilidades" class="text-slate-400 hover:text-white text-sm font-medium transition duration-300">Habilidades</a>
-                        <a href="/proyectos" class="text-slate-400 hover:text-white text-sm font-medium transition duration-300">Proyectos</a>
-                        <a href="/contacto" class="border border-slate-600 hover:border-white text-white hover:bg-white hover:text-black px-4 py-2 rounded text-sm font-mono transition duration-300">
-                            Contactar_
-                        </a>
-                    </div>
+<body>
+    <a class="skip-link" href="#main-content">
+        <%= lang==='en' ? 'Skip to content' : 'Saltar al contenido' %>
+    </a>
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="<%= lang === 'en' ? 'Main navigation' : 'Navegacion principal' %>">
+            <a class="brand" href="/?lang=<%= lang %>">
+                <span class="brand-mark">JV</span><span>JOSE VARELA<span class="brand-dot">.</span></span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"
+                aria-label="<%= lang === 'en' ? 'Open menu' : 'Abrir menu' %>"
+                data-open-label="<%= lang === 'en' ? 'Open menu' : 'Abrir menu' %>"
+                data-close-label="<%= lang === 'en' ? 'Close menu' : 'Cerrar menu' %>"><span></span><span></span></button>
+            <div class="nav-links" id="primary-navigation">
+                <a href="/?lang=<%= lang %>">
+                    <%= lang==='en' ? 'Overview' : 'Inicio' %>
+                </a>
+                <a href="/habilidades?lang=<%= lang %>">
+                    <%= lang==='en' ? 'Expertise' : 'Competencias' %>
+                </a>
+                <a href="/proyectos?lang=<%= lang %>">
+                    <%= lang==='en' ? 'Projects' : 'Proyectos' %>
+                </a>
+                <a class="nav-contact" href="/contacto?lang=<%= lang %>">
+                    <%= lang==='en' ? 'Contact' : 'Contacto' %>
+                </a>
+                <div class="language-switch" aria-label="Language selector">
+                    <a href="<%= currentPath %>?lang=es" lang="es" class="<%= lang === 'es' ? 'active' : '' %>"
+                        aria-current="<%= lang === 'es' ? 'page' : 'false' %>">ES</a>
+                    <span>/</span>
+                    <a href="<%= currentPath %>?lang=en" lang="en" class="<%= lang === 'en' ? 'active' : '' %>"
+                        aria-current="<%= lang === 'en' ? 'page' : 'false' %>">EN</a>
                 </div>
             </div>
-        </div>
-    </nav>
-    
-    <div class="h-16"></div>
-
-    <main class="flex-grow">
-
-</body>
-</html>
+        </nav>
+    </header>
+    <main id="main-content" class="page-shell">

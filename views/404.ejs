@@ -1,0 +1,3 @@
+<%- include('partials/header') %>
+<section class="page-intro section-wrap error-page"><p class="eyebrow">404</p><h1><%= lang === 'en' ? 'This page could not be found.' : 'No encontramos esta página.' %></h1><p><%= lang === 'en' ? 'The address may have changed or the page may no longer exist.' : 'La direccion pudo cambiar o la página ya no existe.' %></p><a class="button button-primary" href="/?lang=<%= lang %>"><%= lang === 'en' ? 'Back to home' : 'Volver al inicio' %> &rarr;</a></section>
+<%- include('partials/footer') %>
