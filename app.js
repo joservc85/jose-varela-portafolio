@@ -1,6 +1,5 @@
 const express = require('express');
 const path = require('path');
-const nodemailer = require('nodemailer');
 require('dotenv').config();
 
 const app = express();
@@ -314,7 +313,7 @@ app.post('/contacto', contactRateLimit, async (req, res) => {
     if (nombre.length < 2 || asunto.length < 3 || mensaje.length < 10) {
         return fail(400, lang === 'en' ? 'Please provide more detail in your message.' : 'Incluye un poco más de informacion en tu mensaje.');
     }
-    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_FROM || !process.env.CONTACT_TO) {
         console.error('Contact form is not configured: missing mail credentials.');
         return fail(503, lang === 'en' ? 'The contact form is temporarily unavailable. Please use LinkedIn or email.' : 'El formulario no esta disponible temporalmente. Puedes contactarme por LinkedIn o correo.');
     }
@@ -323,20 +322,36 @@ app.post('/contacto', contactRateLimit, async (req, res) => {
     const safeEmail = escapeHtml(email);
     const safeSubject = escapeHtml(asunto);
     const safeMessage = escapeHtml(mensaje).replace(/\n/g, '<br>');
-    const transporter = nodemailer.createTransport({
-        service: 'Gmail',
-        auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_PASS }
-    });
-
     try {
-        await transporter.sendMail({
-            from: `Portfolio contact <${process.env.GMAIL_USER}>`,
-            to: process.env.GMAIL_USER,
-            replyTo: email,
+        const payload = {
+            from: process.env.CONTACT_FROM,
+            to: [process.env.CONTACT_TO],
+            reply_to: email,
             subject: `[PORTFOLIO] ${asunto}`,
             text: `Name: ${nombre}\nEmail: ${email}\nSubject: ${asunto}\n\nMessage:\n${mensaje}`,
             html: `<h2>New portfolio contact</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Subject:</strong> ${safeSubject}</p><hr><p>${safeMessage}</p>`
+        };
+
+        const response = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(10000)
         });
+
+        if (!response.ok) {
+            throw new Error(`Resend HTTP ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (typeof result.id !== 'string' || !result.id) {
+            throw new Error('Invalid Resend response');
+        }
+
         return res.render('contacto', {
             title: lang === 'en' ? 'Professional contact | Jose Varela' : 'Contacto profesional | Jose Varela',
             metaDescription: '', error: null,

@@ -27,8 +27,9 @@ Suggested Render configuration:
 
 Configure the following environment variables only if the contact form should send email:
 
-- `GMAIL_USER`: mailbox used by Nodemailer
-- `GMAIL_PASS`: Gmail app password; never commit this value
+- `RESEND_API_KEY`: Resend API key; never commit this value
+- `CONTACT_FROM`: authorized Resend sender address
+- `CONTACT_TO`: contact form recipient address
 - `NODE_ENV=production`
 
 If mail variables are not configured, the contact form returns a controlled unavailable response and the public email/LinkedIn links remain available.
